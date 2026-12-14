@@ -61,7 +61,17 @@ Varsayılan çıktı klasörü: `~/opencode-wrapped/`
 
 ## Çalıştırma
 
-### En basit kullanım
+### Windows için tek tık (bilgisi olmayanlar için)
+
+1. Bu projeyi indirin (GitHub'da **Code > Download ZIP** veya `git clone`)
+2. ZIP ise klasöre çıkarın
+3. `calistir.bat` dosyasına çift tıklayın
+
+`calistir.bat` Node.js kontrolü yapar, wrapped'i üretir ve çıktı klasörünü açılabilir hale getirir.
+
+> Not: Node.js yoksa önce https://nodejs.org/ adresinden Node.js 22+ kurun.
+
+### En basit kullanım (terminal)
 
 ```bash
 node scripts/wrapped.mjs
