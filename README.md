@@ -1,44 +1,44 @@
 # OpenCode Wrapped
 
-OpenCode kullan?m ge?mi?ini **Spotify Wrapped** tarz?nda bir y?ll?k hikayeye d?n??t?ren, tamamen lokal ?al??an k???k bir uygulama.
+OpenCode kullanım geçmişini **Spotify Wrapped** tarzında bir yıllık hikayeye dönüştüren, tamamen lokal çalışan küçük bir uygulama.
 
-Bu proje, yereldeki OpenCode ge?mi?ini okur ve ?unlar? i?eren ??k bir HTML "Wrapped" sayfas? ?retir:
-- y?l i?i toplam saat / aktif g?n / prompt say?s?
-- en ?ok kullan?lan model
-- en ?ok kullan?lan ara?lar (tool usage)
-- en yo?un g?n / en uzun oturum
-- saatlere g?re ?al??ma al??kanl???
+Bu proje, yereldeki OpenCode geçmişini okur ve şunları içeren şık bir HTML "Wrapped" sayfası üretir:
+- yıl içi toplam saat / aktif gün / prompt sayısı
+- en çok kullanılan model
+- en çok kullanılan araçlar (tool usage)
+- en yoğun gün / en uzun oturum
+- saatlere göre çalışma alışkanlığı
 - "receipts" (please/thanks/pushback vb.)
-- OpenCode ki?ilik kart?
-- payla??labilir **1080x1920** ?zet kart
+- OpenCode kişilik kartı
+- paylaşılabilir **1080x1920** özet kart
 
-> Her ?ey bilgisayar?nda ?al???r. Hi?bir veri upload edilmez.
+> Her şey bilgisayarında çalışır. Hiçbir veri upload edilmez.
 
-## ?rnek G?rseller
+## Örnek Görseller
 
 | Kapak | Receipts | Personality | Top Tools |
 |---|---|---|---|
 | ![Cover](docs/cover.png) | ![Receipts](docs/receipts.png) | ![Personality](docs/personality.png) | ![Tools](docs/tools.png) |
 
-> Not: G?rseller ?rnek ama?l?d?r. Sen ?al??t?r?nca kartlar kendi OpenCode istatistiklerine g?re olu?ur.
+> Not: Görseller örnek amaçlıdır. Sen çalıştırınca kartlar kendi OpenCode istatistiklerine göre oluşur.
 
-## Nas?l ?al???r?
+## Nasıl Çalışır?
 
-Uygulama OpenCode'un yerel SQLite veritaban?n? okur:
+Uygulama OpenCode'un yerel SQLite veritabanını okur:
 
-- Windows: `C:\Users\<kullan?c?>\.local\share\opencode\opencode.db`
+- Windows: `C:\Users\<kullanıcı>\.local\share\opencode\opencode.db`
 - Genel: `~/.local/share/opencode/opencode.db`
 
-Bu DB i?indeki session / message / part kay?tlar?ndan y?l bazl? istatistik ??kar?r ve tek dosyal?k bir HTML raporu olu?turur.
+Bu DB içindeki session / message / part kayıtlarından yıl bazlı istatistik çıkarır ve tek dosyalık bir HTML raporu oluşturur.
 
 ## Gereksinimler
 
-- **Node.js 22+ ?nerilir** (script `node:sqlite` kullan?r)
-  - Node 18/20 baz? kurulumlarda `node:sqlite` i?ermeyebilir.
-- OpenCode kurulu ve daha ?nce kullan?lm?? olmal? (lokal DB olu?mu? olmal?)
-- Git (klonlamak i?in)
+- **Node.js 22+ önerilir** (script `node:sqlite` kullanır)
+  - Node 18/20 bazı kurulumlarda `node:sqlite` içermeyebilir.
+- OpenCode kurulu ve daha önce kullanılmış olmalı (lokal DB oluşmuş olmalı)
+- Git (klonlamak için)
 
-Node kontrol?:
+Node kontrolü:
 
 ```bash
 node --version
@@ -53,60 +53,60 @@ git clone https://github.com/bnmert0/opencode-wrapped.git
 cd opencode-wrapped
 ```
 
-### 2) (Opsiyonel) ??kt? klas?r?n? kontrol et
+### 2) (Opsiyonel) Çıktı klasörünü kontrol et
 
-Varsay?lan ??kt? klas?r?: `~/opencode-wrapped/`
+Varsayılan çıktı klasörü: `~/opencode-wrapped/`
 
-?stersen `--out` ile ?zel klas?r verebilirsin.
+İstersen `--out` ile özel klasör verebilirsin.
 
-## ?al??t?rma
+## Çalıştırma
 
-### En basit kullan?m
+### En basit kullanım
 
 ```bash
 node scripts/wrapped.mjs
 ```
 
 Bu komut:
-- mevcut y?l? baz al?r
+- mevcut yılı baz alır
 - OpenCode DB'sini okur
-- `~/opencode-wrapped/opencode-wrapped-<YIL>.html` ve `.json` ?retir
-- taray?c?da a?ar (Windows/macOS/Linux)
+- `~/opencode-wrapped/opencode-wrapped-<YIL>.html` ve `.json` üretir
+- tarayıcıda açar (Windows/macOS/Linux)
 
-### ?nerilen kullan?m (?zel isim + ?zel ??kt?)
+### Önerilen kullanım (özel isim + özel çıktı)
 
 ```bash
-node scripts/wrapped.mjs --year 2026 --name "Ad?n" --out ./out --no-open
+node scripts/wrapped.mjs --year 2026 --name "Adın" --out ./out --no-open
 ```
 
 ### Parametreler
 
-- `--year <YIL>`: Hangi y?l?n wrapped'? ?retilecek (varsay?lan: bulundu?un y?l)
-- `--name <?S?M>`: Kapak/kart ?zerinde g?r?necek isim (varsay?lan: git user / OS kullan?c? ad?)
-- `--out <KLAS?R>`: ??kt? klas?r? (varsay?lan: `~/opencode-wrapped/`)
-- `--no-open`: Olu?turduktan sonra taray?c?da otomatik a?ma
+- `--year <YIL>`: Hangi yılın wrapped'ı üretilecek (varsayılan: bulunduğun yıl)
+- `--name <İSİM>`: Kapak/kart üzerinde görünecek isim (varsayılan: git user / OS kullanıcı adı)
+- `--out <KLASÖR>`: Çıktı klasörü (varsayılan: `~/opencode-wrapped/`)
+- `--no-open`: Oluşturduktan sonra tarayıcıda otomatik açma
 
-### ?rnekler
+### Örnekler
 
 ```bash
 # 2026 wrapped
 node scripts/wrapped.mjs --year 2026
 
-# Otomatik a?madan ?ret
+# Otomatik açmadan üret
 node scripts/wrapped.mjs --year 2025 --no-open
 
-# ??kt?y? proje i?ine yaz
+# Çıktıyı proje içine yaz
 node scripts/wrapped.mjs --year 2026 --out ./out
 ```
 
-## ??kt?lar
+## Çıktılar
 
-?al??t?r?nca iki dosya olu?ur:
+Çalıştırınca iki dosya oluşur:
 
-- `opencode-wrapped-<YIL>.html` ? Hikaye sayfas? (tek dosya, payla?mas? kolay)
-- `opencode-wrapped-<YIL>.json` ? Ham istatistik ?zeti
+- `opencode-wrapped-<YIL>.html` → Hikaye sayfası (tek dosya, paylaşması kolay)
+- `opencode-wrapped-<YIL>.json` → Ham istatistik özeti
 
-?rnek:
+Örnek:
 
 ```text
 out/
@@ -114,13 +114,13 @@ out/
   opencode-wrapped-2026.json
 ```
 
-HTML dosyas?n? ?ift t?klay?p tekrar a?abilirsin.
+HTML dosyasını çift tıklayıp tekrar açabilirsin.
 
-## Ortam De?i?kenleri
+## Ortam Değişkenleri
 
 ### `OPENCODE_DB`
 
-OpenCode DB yolu farkl?ysa elle verebilirsin:
+OpenCode DB yolu farklıysa elle verebilirsin:
 
 **Windows (PowerShell):**
 ```powershell
@@ -136,28 +136,28 @@ OPENCODE_DB="$HOME/.local/share/opencode/opencode.db" node scripts/wrapped.mjs -
 ## Gizlilik
 
 - Veriler **lokalden** okunur.
-- Hi?bir ?ey bir sunucuya g?nderilmez.
-- ?retilen HTML dosyas? lokale kaydedilir.
-- Payla?madan ?nce kendi ??kt?n? g?zden ge?irmen yine de iyi olur.
+- Hiçbir şey bir sunucuya gönderilmez.
+- Üretilen HTML dosyası lokale kaydedilir.
+- Paylaşmadan önce kendi çıktını gözden geçirmen yine de iyi olur.
 
-## Proje Yap?s?
+## Proje Yapısı
 
 ```text
 .
-?? assets/
-?  ?? template.html          # Wrapped aray?z ?ablonu (HTML/CSS/JS)
-?  ?? ais-logo-*.png         # Logo dosyalar?
-?? docs/                     # README ?rnek g?rselleri
-?? scripts/
-?  ?? wrapped.mjs            # Ana script (OpenCode DB -> JSON + HTML)
-?  ?? common.mjs             # Ortak yard?mc? fonksiyonlar
-?? README.md
-?? LICENSE
+├─ assets/
+│  ├─ template.html          # Wrapped arayüz şablonu (HTML/CSS/JS)
+│  └─ ais-logo-*.png         # Logo dosyaları
+├─ docs/                     # README örnek görselleri
+├─ scripts/
+│  ├─ wrapped.mjs            # Ana script (OpenCode DB -> JSON + HTML)
+│  └─ common.mjs             # Ortak yardımcı fonksiyonlar
+├─ README.md
+└─ LICENSE
 ```
 
-## GitHub'a Y?kleme
+## GitHub'a Yükleme
 
-Bu klas?r? kendi GitHub repona koymak i?in:
+Bu klasörü kendi GitHub repona koymak için:
 
 ```bash
 git init
@@ -168,44 +168,44 @@ git remote add origin https://github.com/KULLANICI_ADIN/opencode-wrapped.git
 git push -u origin main
 ```
 
-GitHub'da ?nce bo? bir repo olu?tur (README'siz), sonra yukar?daki komutlar? ?al??t?r.
+GitHub'da önce boş bir repo oluştur (README'siz), sonra yukarıdaki komutları çalıştır.
 
-## S?k Sorunlar
+## Sık Sorunlar
 
 ### `No OpenCode database found...`
-OpenCode DB bulunamad? demektir. Kontrol et:
+OpenCode DB bulunamadı demektir. Kontrol et:
 
 ```powershell
 # Windows PowerShell
 Test-Path "$env:USERPROFILE\.local\share\opencode\opencode.db"
 ```
 
-E?er dosya ba?ka yerdaysa `OPENCODE_DB` env de?i?keni ile yolu ver.
+Eğer dosya başka yerdaysa `OPENCODE_DB` env değişkeni ile yolu ver.
 
-### `node:sqlite` / SQLite hatas?
-Node s?r?m?n eski olabilir. Node 22+ kurup tekrar dene:
+### `node:sqlite` / SQLite hatası
+Node sürümün eski olabilir. Node 22+ kurup tekrar dene:
 
 ```bash
 node --version
 ```
 
 ### "No OpenCode sessions from <year> were found..."
-Se?ti?in y?lda kay?t yok olabilir. Bir ?nceki y?l? dene:
+Seçtiğin yılda kayıt yok olabilir. Bir önceki yılı dene:
 
 ```bash
 node scripts/wrapped.mjs --year 2025
 ```
 
-### Sayfa a??lmad?
-`--no-open` kulland?ysan normaldir. ??kt?daki HTML yolunu taray?c?da a?:
+### Sayfa açılmadı
+`--no-open` kullandıysan normaldir. Çıktıdaki HTML yolunu tarayıcıda aç:
 - `.../opencode-wrapped-2026.html`
 
 ## Notlar
 
-- "Value / de?er" alan?, bilinen model fiyatlar?na g?re **yakla??k** hesaplan?r; ger?ek faturan de?ildir.
-- ?cretsiz/bilinmeyen modeller i?in maliyet 0 g?r?nebilir.
-- Bu proje, Wrapped tarz? y?ll?k ?zet fikrinden esinlenerek OpenCode i?in uyarlanm??t?r.
+- "Value / değer" alanı, bilinen model fiyatlarına göre **yaklaşık** hesaplanır; gerçek faturan değildir.
+- Ücretsiz/bilinmeyen modeller için maliyet 0 görünebilir.
+- Bu proje, Wrapped tarzı yıllık özet fikrinden esinlenerek OpenCode için uyarlanmıştır.
 
 ## Lisans
 
-MIT. `assets/` i?indeki AIS logosu AI Automation Society markas?d?r ve MIT lisans? kapsam?na girmez.
+MIT. `assets/` içindeki AIS logosu AI Automation Society markasıdır ve MIT lisansı kapsamına girmez.
