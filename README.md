@@ -53,7 +53,7 @@ git clone https://github.com/bnmert0/opencode-wrapped.git
 cd opencode-wrapped
 ```
 
-### 2) (Opsiyonel) Çıktı klasörünü kontrol et
+### 2) (İsteğe bağlı) Çıktı klasörünü kontrol et
 
 Varsayılan çıktı klasörü: `~/opencode-wrapped/`
 
